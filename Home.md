@@ -23,3 +23,37 @@ DRM以如下三种主要方式支持DRI
 AGP(Accerlate Graphic Port)[AGP 百度百科](http://baike.baidu.com/subview/4204/5143266.htm)
 
 ***
+
+DMA(Direct memory access,直接内存访问)
+
+
+Direct Memory Access（存储器直接访问）。这是指一种高速的数据传输操作，允许在外部设备和存储器之间直接读写数据，既不通过CPU，也不需要CPU干预。整个数据传输操作在一个称为"DMA控制器"的控制下进行的。CPU除了在数据传输开始和结束时做一点处理外，在传输过程中CPU可以进行其他的工作。这样，在大部分时间里，CPU和输入输出都处于并行操作。因此，使整个计算机系统的效率大大提高[1]  。
+DMA的概念:DMA是在专门的硬件（ DMA）控制下，实现高速外设和主存储器之间自动成批交换数据尽量减少CPU干预的输入/输出操作方式。
+
+
+DMA技术的弊端：
+因为DMA允许外设直接访问内存，从而形成对总线的独占。
+这在实时性强的硬实时系统的嵌入式开发中将会造成中断延时过长。这在军事等系统中是不允许的。
+
+
+DRM is intended to support th needs of complex graphics devices,usually containing programmable pipelines well suited to 3D graphics acceleration. it deals with:
+ 
+
+1.A DMA queue for graphic buffers transfers.
+2. It provides locks for graphics hardware,treating it as shared resource for simultaneous 3D applications
+3. And it provides secure hardware access, preventing clients for escalating privileges
+
+with KMS( kernel Mode Setting), the user can ask kernel to enable native resolution in the frame buffer, setting certaiin display resolution and color depth mode. One of the benefits of doing it in kernel is that, since the kernel is in complete control of the hardware. it can switch back in the case of failure.
+
+
+In order to allocate command buffers, cursor memory, scanout buffers,etc. the device-specific driver should support a memory manager, and GEM(Graphics Execution Manager) is the manager with more acceptance these days, because of its simplicity. It ensures conflict-free sharing of data between applications by managing the memory synchronization. This is important because modern graphics hardware are essentially NUMA environments.
+
+
+What is the deal with KMS?
+
+
+It relies GEM and DRM to allocate frame buffers and to configure the display. And it is important to us because almost all of the ioctls called by the GStreamer elements are part of the KMS subset.
+
+
+
+A good simple introduction for linux graphics stack  [Linux graphics Stack](http://blog.mecheye.net/2012/06/the-linux-graphics-stack/#rendering-stack)

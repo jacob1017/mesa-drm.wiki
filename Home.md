@@ -18,3 +18,4 @@ DRM以如下三种主要方式支持DRI
 (2)DRM强制使用DRI安全规则访问图形硬件
 (3)DRM提供通用的DMA引擎
 
+AGP(Accerlate Graphic Port)[AGP 百度百科](http://baike.baidu.com/subview/4204/5143266.htm)

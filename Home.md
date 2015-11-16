@@ -36,7 +36,7 @@ DMA技术的弊端：
 这在实时性强的硬实时系统的嵌入式开发中将会造成中断延时过长。这在军事等系统中是不允许的。
 
 
-DRM is intended to support th needs of complex graphics devices,usually containing programmable pipelines well suited to 3D graphics acceleration. it deals with:
+DRM is intended to support the needs of complex graphics devices,usually containing programmable pipelines well suited to 3D graphics acceleration. it deals with:
  
 
 1.A DMA queue for graphic buffers transfers.
